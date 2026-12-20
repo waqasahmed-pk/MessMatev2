@@ -260,7 +260,6 @@
     .tag-r { background: var(--red-soft); color: var(--red); }
     .tag-a { background: var(--amber-soft); color: var(--amber); }
 
-    /* Bottom Dock & FAB */
     .dock {
       position: fixed;
       bottom: 14px;
@@ -320,7 +319,6 @@
     }
     .fab-pill.show { display: block; }
 
-    /* Modal */
     .modal {
       position: fixed;
       inset: 0;
@@ -441,6 +439,16 @@
       display: none;
       z-index: 90;
     }
+    .js-alert {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      padding: 12px;
+      border-radius: 12px;
+      margin: 12px 14px 0;
+      font-size: 12px;
+      line-height: 1.5;
+    }
   </style>
 </head>
 <body>
@@ -452,17 +460,21 @@
           <div class="title">Mess Mate</div>
         </div>
         <div class="top-btns">
-          <button type="button" class="ibtn" id="pinBtn" onclick="appPinTab()" title="Pin default tab">📌</button>
-          <button type="button" class="ibtn" id="darkBtn" onclick="appToggleDark()" title="Toggle theme">🌙</button>
+          <button type="button" class="ibtn" id="pinBtn" onclick="appPinTab()" title="Pin default tab">&#128204;</button>
+          <button type="button" class="ibtn" id="darkBtn" onclick="appToggleDark()" title="Toggle theme">&#127769;</button>
         </div>
       </div>
       <nav class="nav">
-        <button type="button" class="nbtn active" id="nav-mess" onclick="appTab('mess')">👥 Mess</button>
-        <button type="button" class="nbtn" id="nav-personal" onclick="appTab('personal')">💳 Personal</button>
-        <button type="button" class="nbtn" id="nav-notes" onclick="appTab('notes')">📝 Notes</button>
-        <button type="button" class="nbtn" id="nav-manage" onclick="appTab('manage')">⚙️ Manage</button>
+        <button type="button" class="nbtn active" id="nav-mess" onclick="appTab('mess')">&#128101; Mess</button>
+        <button type="button" class="nbtn" id="nav-personal" onclick="appTab('personal')">&#128179; Personal</button>
+        <button type="button" class="nbtn" id="nav-notes" onclick="appTab('notes')">&#128221; Notes</button>
+        <button type="button" class="nbtn" id="nav-manage" onclick="appTab('manage')">&#9881;&#65039; Manage</button>
       </nav>
     </header>
+
+    <div class="js-alert" id="jsWarningBox">
+      <strong>Note:</strong> If buttons do not respond, JavaScript is blocked in your browser for this site. Tap the sliders icon in the Chrome address bar &rarr; <strong>Site settings</strong> &rarr; set <strong>JavaScript</strong> to <strong>Allow</strong>, then reload.
+    </div>
 
     <!-- PAGE 1: MESS -->
     <div id="page-mess" class="page active">
@@ -491,7 +503,7 @@
 
         <div class="sec-title">
           <span>Member Wallets (<span id="memCount">8</span>)</span>
-          <button type="button" class="pbtn g" onclick="appCopyStatus()">📤 Copy Status</button>
+          <button type="button" class="pbtn g" onclick="appCopyStatus()">&#128228; Copy Status</button>
         </div>
 
         <div id="walletsBox"></div>
@@ -503,7 +515,7 @@
             <div style="font-size:18px;font-weight:800;">Expense Ledger</div>
             <div style="font-size:12px;color:var(--muted);" id="ledgerMeta">0 Records</div>
           </div>
-          <button type="button" class="pbtn g" onclick="appCopyStatus()">📤 Copy Status</button>
+          <button type="button" class="pbtn g" onclick="appCopyStatus()">&#128228; Copy Status</button>
         </div>
         <div class="chips">
           <button type="button" class="chip active" onclick="appLedgerFilter('all', this)">All</button>
@@ -542,7 +554,7 @@
       <div class="card">
         <div class="flex-b" style="margin-bottom:6px;">
           <span class="lbl" style="margin:0;">Account Balances</span>
-          <span style="font-size:11px;color:var(--green);font-weight:700;cursor:pointer;" onclick="appTab('manage')">Edit in Manage →</span>
+          <span style="font-size:11px;color:var(--green);font-weight:700;cursor:pointer;" onclick="appTab('manage')">Edit in Manage &rarr;</span>
         </div>
         <div id="pAcctsBox"></div>
       </div>
@@ -580,7 +592,7 @@
     <div id="page-manage" class="page">
       <div class="card">
         <div class="flex-b" style="margin-bottom:10px;">
-          <span style="font-size:15px;font-weight:800;">Mess Members & Balances</span>
+          <span style="font-size:15px;font-weight:800;">Mess Members &amp; Balances</span>
           <button type="button" class="pbtn g" onclick="appOpenAddMember()">+ Member</button>
         </div>
         <button type="button" class="btn-block sec" style="margin-bottom:10px;" onclick="appOpenBulk()">+ Bulk Top-Up (All Members)</button>
@@ -615,8 +627,8 @@
 
       <div class="card">
         <div class="flex-b" style="margin-bottom:8px;">
-          <span style="font-size:15px;font-weight:800;">Data & Backup</span>
-          <span class="tag tag-g">● Local Mode</span>
+          <span style="font-size:15px;font-weight:800;">Data &amp; Backup</span>
+          <span class="tag tag-g">&#9679; Local Mode</span>
         </div>
         <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">
           Data is stored locally in your browser. Export JSON to keep a safe backup.
@@ -633,9 +645,9 @@
 
   <!-- MESS BOTTOM DOCK -->
   <div class="dock" id="messDock">
-    <button type="button" class="dbtn active" id="dDash" onclick="appMessSub('dash')">📊 Dash</button>
+    <button type="button" class="dbtn active" id="dDash" onclick="appMessSub('dash')">&#128202; Dash</button>
     <button type="button" class="fab" onclick="appOpenMessModal()">+</button>
-    <button type="button" class="dbtn" id="dLedger" onclick="appMessSub('ledger')">🧾 Ledger</button>
+    <button type="button" class="dbtn" id="dLedger" onclick="appMessSub('ledger')">&#129534; Ledger</button>
   </div>
 
   <!-- PERSONAL & NOTES FAB -->
@@ -646,7 +658,7 @@
     <div class="sheet">
       <div class="flex-b" style="margin-bottom:12px;">
         <span style="font-size:17px;font-weight:800;">Log Daily Mess Expense</span>
-        <button type="button" class="ibtn" onclick="appClose('modMess')">✕</button>
+        <button type="button" class="ibtn" onclick="appClose('modMess')">&#10005;</button>
       </div>
       <div class="grid2">
         <div>
@@ -675,13 +687,13 @@
         </div>
         <div class="att-grid" id="attGrid"></div>
         <div style="font-size:11px;color:var(--muted);margin-top:6px;">
-          • Absent members pay Rs. 0 for Meals, but split Groceries equally.
+          &bull; Absent members pay Rs. 0 for Meals, but split Groceries equally.
         </div>
       </div>
 
       <div class="seg">
-        <button type="button" class="active" id="tMeal" onclick="appMessType('meal')">🍛 Meal (Present)</button>
-        <button type="button" id="tGroc" onclick="appMessType('grocery')">🛒 Grocery (All)</button>
+        <button type="button" class="active" id="tMeal" onclick="appMessType('meal')">&#127835; Meal (Present)</button>
+        <button type="button" id="tGroc" onclick="appMessType('grocery')">&#128722; Grocery (All)</button>
       </div>
 
       <div class="grid2">
@@ -701,7 +713,7 @@
       </div>
 
       <div style="background:var(--soft);padding:10px;border-radius:10px;font-size:12px;margin-bottom:10px;" id="mPreview"></div>
-      <button type="button" class="btn-block" onclick="appSaveMess()">✓ Save Record</button>
+      <button type="button" class="btn-block" onclick="appSaveMess()">&#10003; Save Record</button>
     </div>
   </div>
 
@@ -710,7 +722,7 @@
     <div class="sheet">
       <div class="flex-b" style="margin-bottom:12px;">
         <span style="font-size:17px;font-weight:800;" id="tuTitle">Top Up</span>
-        <button type="button" class="ibtn" onclick="appClose('modTopUp')">✕</button>
+        <button type="button" class="ibtn" onclick="appClose('modTopUp')">&#10005;</button>
       </div>
       <input type="hidden" id="tuId" />
       <input type="hidden" id="tuMode" />
@@ -735,7 +747,7 @@
     <div class="sheet">
       <div class="flex-b" style="margin-bottom:12px;">
         <span style="font-size:17px;font-weight:800;">Bulk Top-Up (All Members)</span>
-        <button type="button" class="ibtn" onclick="appClose('modBulk')">✕</button>
+        <button type="button" class="ibtn" onclick="appClose('modBulk')">&#10005;</button>
       </div>
       <div class="fg">
         <div class="lbl">Amount Per Member (Rs.)</div>
@@ -754,7 +766,7 @@
     <div class="sheet">
       <div class="flex-b" style="margin-bottom:12px;">
         <span style="font-size:17px;font-weight:800;" id="memTitle">Member</span>
-        <button type="button" class="ibtn" onclick="appClose('modMem')">✕</button>
+        <button type="button" class="ibtn" onclick="appClose('modMem')">&#10005;</button>
       </div>
       <input type="hidden" id="memEditId" />
       <div class="fg">
@@ -770,7 +782,7 @@
     <div class="sheet">
       <div class="flex-b" style="margin-bottom:12px;">
         <span style="font-size:17px;font-weight:800;">Pool Deposits</span>
-        <button type="button" class="ibtn" onclick="appClose('modDeps')">✕</button>
+        <button type="button" class="ibtn" onclick="appClose('modDeps')">&#10005;</button>
       </div>
       <div id="depsModalBox"></div>
     </div>
@@ -781,10 +793,10 @@
     <div class="sheet">
       <div class="flex-b" style="margin-bottom:12px;">
         <span style="font-size:17px;font-weight:800;">Add Personal Entry</span>
-        <button type="button" class="ibtn" onclick="appClose('modPersonal')">✕</button>
+        <button type="button" class="ibtn" onclick="appClose('modPersonal')">&#10005;</button>
       </div>
       <div class="seg">
-        <button type="button" class="active" id="ptExp" onclick="appSetPType('expense')">− Expense</button>
+        <button type="button" class="active" id="ptExp" onclick="appSetPType('expense')">&minus; Expense</button>
         <button type="button" id="ptCred" onclick="appSetPType('credit')">+ Credit / In</button>
       </div>
       <div class="grid2">
@@ -815,7 +827,7 @@
         <div class="lbl">Note</div>
         <input type="text" id="pNote" placeholder="e.g. Tea, Salary, Fuel..." />
       </div>
-      <button type="button" class="btn-block" onclick="appSavePersonal()">✓ Save Entry</button>
+      <button type="button" class="btn-block" onclick="appSavePersonal()">&#10003; Save Entry</button>
     </div>
   </div>
 
@@ -824,7 +836,7 @@
     <div class="sheet">
       <div class="flex-b" style="margin-bottom:12px;">
         <span style="font-size:17px;font-weight:800;" id="nModalTitle">New Note</span>
-        <button type="button" class="ibtn" onclick="appClose('modNote')">✕</button>
+        <button type="button" class="ibtn" onclick="appClose('modNote')">&#10005;</button>
       </div>
       <input type="hidden" id="nEditId" />
       <div class="fg">
@@ -844,14 +856,17 @@
         <div class="lbl">Note Text</div>
         <textarea id="nBody" rows="5" placeholder="Write your note..."></textarea>
       </div>
-      <button type="button" class="btn-block" onclick="appSaveNote()">✓ Save Note</button>
+      <button type="button" class="btn-block" onclick="appSaveNote()">&#10003; Save Note</button>
     </div>
   </div>
 
   <div class="toast" id="toast"></div>
 
   <script>
-    var KEY = 'messmate_scratch_v1';
+    var warnEl = document.getElementById('jsWarningBox');
+    if (warnEl) warnEl.style.display = 'none';
+
+    var KEY = 'messmate_ascii_v1';
     var NAMES = ['Waqas', 'Khaleeq', 'Usman', 'Abdul Wasay', 'Anees', 'Abdullah', 'Fahad', 'Asad'];
 
     function freshData() {
@@ -923,7 +938,7 @@
     function appToggleDark() {
       DB.dark = !DB.dark;
       document.body.classList.toggle('dark', DB.dark);
-      document.getElementById('darkBtn').textContent = DB.dark ? '☀️' : '🌙';
+      document.getElementById('darkBtn').innerHTML = DB.dark ? '&#9728;&#65039;' : '&#127769;';
       save();
     }
 
@@ -1088,10 +1103,10 @@
         html += '<div class="card">' +
           '<div class="flex-b" style="margin-bottom:6px;">' +
             '<div><span class="tag ' + (e.type === 'meal' ? 'tag-a' : 'tag-g') + '">' + esc(e.date) + '</span> <b style="margin-left:5px;">' + esc(e.mealType) + '</b></div>' +
-            '<button type="button" class="ibtn" style="width:28px;height:28px;" onclick="appDelExpense('' + e.id + '')">🗑️</button>' +
+            '<button type="button" class="ibtn" style="width:28px;height:28px;" onclick="appDelExpense('' + e.id + '')">&#128465;</button>' +
           '</div>' +
           '<div style="font-size:20px;font-weight:800;margin-bottom:4px;">' + rs(e.amount) + '</div>' +
-          '<div style="font-size:12px;color:var(--muted);margin-bottom:8px;">' + e.type.toUpperCase() + ' • <b>' + esc(e.cat) + '</b>' + (e.note ? ' (' + esc(e.note) + ')' : '') + '</div>' +
+          '<div style="font-size:12px;color:var(--muted);margin-bottom:8px;">' + e.type.toUpperCase() + ' &bull; <b>' + esc(e.cat) + '</b>' + (e.note ? ' (' + esc(e.note) + ')' : '') + '</div>' +
           '<div style="background:var(--soft);padding:8px 10px;border-radius:9px;font-size:11px;display:flex;justify-content:space-between;">' +
             '<span>Present (' + pCnt + '): <b>' + rs(pPay) + '</b></span>' +
             '<span>Absent (' + aCnt + '): <b>' + rs(aPay) + '</b></span>' +
@@ -1129,7 +1144,7 @@
         var m = DB.members[i];
         var on = !!att[m.id];
         if (on) cnt++;
-        html += '<div class="att-box ' + (on ? 'on' : '') + '" onclick="appToggleAtt('' + m.id + '')"><span>' + esc(m.name) + '</span><span>' + (on ? '●' : '○') + '</span></div>';
+        html += '<div class="att-box ' + (on ? 'on' : '') + '" onclick="appToggleAtt('' + m.id + '')"><span>' + esc(m.name) + '</span><span>' + (on ? '&#9679;' : '&#9675;') + '</span></div>';
       }
       document.getElementById('attGrid').innerHTML = html;
       document.getElementById('attBadge').textContent = cnt + '/' + DB.members.length + ' Present';
@@ -1161,10 +1176,10 @@
       var box = document.getElementById('mPreview');
       if (mType === 'meal') {
         var per = cnt > 0 ? amt / cnt : 0;
-        box.innerHTML = '<b>Meal Split (Present Only):</b> ' + rs(amt) + ' ÷ ' + cnt + ' = <b>' + rs(per) + '/head</b> (Absent pay Rs. 0)';
+        box.innerHTML = '<b>Meal Split (Present Only):</b> ' + rs(amt) + ' &divide; ' + cnt + ' = <b>' + rs(per) + '/head</b> (Absent pay Rs. 0)';
       } else {
         var gPer = DB.members.length > 0 ? amt / DB.members.length : 0;
-        box.innerHTML = '<b>Grocery Split (All ' + DB.members.length + '):</b> ' + rs(amt) + ' ÷ ' + DB.members.length + ' = <b>' + rs(gPer) + '/head</b>';
+        box.innerHTML = '<b>Grocery Split (All ' + DB.members.length + '):</b> ' + rs(amt) + ' &divide; ' + DB.members.length + ' = <b>' + rs(gPer) + '/head</b>';
       }
     }
 
@@ -1255,13 +1270,12 @@
       var lines = ['*MESS MATE STATUS*', 'Pool: ' + rs(c.pool) + ' | Expense: ' + rs(c.exp), 'Remaining: *' + rs(c.net) + '*', '----------------'];
       for (var i = 0; i < DB.members.length; i++) {
         var s = c.stats[DB.members[i].id];
-        lines.push('• ' + s.name + ': *' + rs(s.rem) + '* (Meals: ' + s.meals + ')');
+        lines.push('- ' + s.name + ': *' + rs(s.rem) + '* (Meals: ' + s.meals + ')');
       }
       if (navigator.clipboard) navigator.clipboard.writeText(lines.join('
 ')).then(function () { toast('WhatsApp status copied!'); });
     }
 
-    /* PERSONAL */
     function appPersonalAcct(a, btn) {
       pAcctFilter = a;
       var btns = btn.parentElement.querySelectorAll('.chip');
@@ -1318,9 +1332,9 @@
         var item = list[j];
         tHtml += '<div class="card"><div class="flex-b">' +
           '<div><span class="tag ' + (item.type === 'credit' ? 'tag-g' : 'tag-r') + '">' + item.type + '</span> <b style="margin-left:5px;">' + esc(item.cat) + '</b>' +
-          '<div style="font-size:11px;color:var(--muted);margin-top:4px;">' + esc(item.date) + ' • ' + esc(item.acct) + (item.note ? ' • ' + esc(item.note) : '') + '</div></div>' +
+          '<div style="font-size:11px;color:var(--muted);margin-top:4px;">' + esc(item.date) + ' &bull; ' + esc(item.acct) + (item.note ? ' &bull; ' + esc(item.note) : '') + '</div></div>' +
           '<div style="text-align:right;"><b class="' + (item.type === 'credit' ? 'green' : 'red') + '">' + (item.type === 'credit' ? '+' : '-') + rs(item.amount) + '</b>' +
-          '<div><button type="button" class="ibtn" style="width:26px;height:26px;margin-top:4px;" onclick="appDelPTx('' + item.id + '')">🗑️</button></div></div>' +
+          '<div><button type="button" class="ibtn" style="width:26px;height:26px;margin-top:4px;" onclick="appDelPTx('' + item.id + '')">&#128465;</button></div></div>' +
         '</div></div>';
       }
       document.getElementById('pTxBox').innerHTML = tHtml;
@@ -1362,7 +1376,6 @@
       toast('Deleted');
     }
 
-    /* NOTES */
     function appNoteCat(cat, btn) {
       nCatFilter = cat;
       var btns = btn.parentElement.querySelectorAll('.chip');
@@ -1387,8 +1400,8 @@
         var n = list[i];
         html += '<div class="note-box">' +
           '<div class="flex-b"><div><span class="tag tag-g">' + esc(n.cat) + '</span> <b style="margin-left:5px;">' + esc(n.title || 'Note') + '</b></div>' +
-          '<div style="display:flex;gap:4px;"><button type="button" class="ibtn" style="width:28px;height:28px;" onclick="appOpenNote('' + n.id + '')">✏️</button>' +
-          '<button type="button" class="ibtn" style="width:28px;height:28px;" onclick="appDelNote('' + n.id + '')">🗑️</button></div></div>' +
+          '<div style="display:flex;gap:4px;"><button type="button" class="ibtn" style="width:28px;height:28px;" onclick="appOpenNote('' + n.id + '')">&#9999;&#65039;</button>' +
+          '<button type="button" class="ibtn" style="width:28px;height:28px;" onclick="appDelNote('' + n.id + '')">&#128465;</button></div></div>' +
           '<div style="font-size:13px;margin:8px 0;white-space:pre-wrap;">' + esc(n.body) + '</div>' +
           '<div style="font-size:10px;color:var(--muted);">' + esc(n.date) + '</div>' +
         '</div>';
@@ -1429,7 +1442,6 @@
       toast('Note deleted');
     }
 
-    /* MANAGE */
     function renderManage() {
       var c = calcMess();
       var mHtml = '';
@@ -1437,9 +1449,9 @@
         var m = DB.members[i];
         mHtml += '<div class="row-item"><div><b>' + esc(m.name) + '</b><div style="font-size:11px;color:var(--muted);">Bal: ' + rs(c.stats[m.id].rem) + '</div></div>' +
           '<div style="display:flex;gap:5px;">' +
-            '<button type="button" class="pbtn" onclick="appOpenTopUp('' + m.id + '', 'adjust')">± Adjust</button>' +
-            '<button type="button" class="ibtn" style="width:30px;height:30px;" onclick="appRenameMember('' + m.id + '')">✏️</button>' +
-            '<button type="button" class="ibtn" style="width:30px;height:30px;" onclick="appDelMember('' + m.id + '')">🗑️</button>' +
+            '<button type="button" class="pbtn" onclick="appOpenTopUp('' + m.id + '', 'adjust')">&plusmn; Adjust</button>' +
+            '<button type="button" class="ibtn" style="width:30px;height:30px;" onclick="appRenameMember('' + m.id + '')">&#9999;&#65039;</button>' +
+            '<button type="button" class="ibtn" style="width:30px;height:30px;" onclick="appDelMember('' + m.id + '')">&#128465;</button>' +
           '</div></div>';
       }
       document.getElementById('mMembersBox').innerHTML = mHtml;
@@ -1448,8 +1460,8 @@
       var dHtml = DB.deposits.length ? '' : '<div style="font-size:12px;color:var(--muted);">No deposits yet.</div>';
       for (var j = DB.deposits.length - 1; j >= 0; j--) {
         var d = DB.deposits[j];
-        dHtml += '<div class="row-item"><div><b>' + esc(d.name) + '</b><div style="font-size:11px;color:var(--muted);">' + esc(d.date) + ' • +' + rs(d.amount) + '</div></div>' +
-          '<button type="button" class="ibtn" style="width:28px;height:28px;" onclick="appDelDeposit('' + d.id + '')">🗑️</button></div>';
+        dHtml += '<div class="row-item"><div><b>' + esc(d.name) + '</b><div style="font-size:11px;color:var(--muted);">' + esc(d.date) + ' &bull; +' + rs(d.amount) + '</div></div>' +
+          '<button type="button" class="ibtn" style="width:28px;height:28px;" onclick="appDelDeposit('' + d.id + '')">&#128465;</button></div>';
       }
       document.getElementById('mDepsBox').innerHTML = dHtml;
 
@@ -1575,7 +1587,7 @@
 
     if (DB.dark) {
       document.body.classList.add('dark');
-      document.getElementById('darkBtn').textContent = '☀️';
+      document.getElementById('darkBtn').innerHTML = '&#9728;&#65039;';
     }
     appTab(curTab);
   </script>
