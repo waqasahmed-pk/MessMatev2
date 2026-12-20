@@ -863,6 +863,22 @@
   <div class="toast" id="toast"></div>
 
   <script>
+
+    window.onerror = function(msg, url, line) {
+      var box = document.getElementById('jsWarningBox');
+      if (box) {
+        box.style.display = 'block';
+        box.innerHTML = '<strong>Script Error:</strong> ' + msg + ' (Line ' + line + ')';
+      }
+    };
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function(regs) {
+        for (var i = 0; i < regs.length; i++) {
+          regs[i].unregister();
+        }
+      });
+    }
+
     var warnEl = document.getElementById('jsWarningBox');
     if (warnEl) warnEl.style.display = 'none';
 
