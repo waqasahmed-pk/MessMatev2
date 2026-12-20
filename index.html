@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#059669" />
+  <title>Mess Mate</title>
+  <style>
+    :root {
+      --bg: #eef7f3;
+      --card: #ffffff;
+      --soft: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --green: #059669;
+      --green-soft: #d1fae5;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+    }
+    body.dark {
+      --bg: #0b1215;
+      --card: #151f26;
+      --soft: #1e293b;
+      --border: #263442;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --green: #10b981;
+      --green-soft: rgba(16,185,129,0.18);
+      --red: #f87171;
+      --red-soft: rgba(248,113,113,0.18);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251,191,36,0.18);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding-bottom: 115px;
+    }
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px 12px;
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--green);
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .title {
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .top-btns {
+      display: flex;
+      gap: 6px;
+    }
+    .ibtn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--text);
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .ibtn.active-pin {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      background: var(--soft);
+      padding: 4px;
+      border-radius: 12px;
+    }
+    .nbtn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 2px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .nbtn.active {
+      background: var(--green);
+      color: #fff;
+    }
+    .page { display: none; padding: 14px; }
+    .page.active { display: block; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+    .lbl {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+    .val-lg {
+      font-size: 27px;
+      font-weight: 800;
+    }
+    .green { color: var(--green); }
+    .red { color: var(--red); }
+    .flex-b {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .pbtn {
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .pbtn.g {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: transparent;
+    }
+    .sub-row {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+    .sec-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 14px 2px 10px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .m-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .m-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--soft);
+      padding: 8px 10px;
+      border-radius: 10px;
+      margin: 8px 0 10px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .m-grid b {
+      display: block;
+      font-size: 12px;
+      color: var(--text);
+      margin-top: 2px;
+    }
+    .chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .chip.active {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .row-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .row-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .tag-g { background: var(--green-soft); color: var(--green); }
+    .tag-r { background: var(--red-soft); color: var(--red); }
+    .tag-a { background: var(--amber-soft); color: var(--amber); }
+
+    /* Bottom Dock & FAB */
+    .dock {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 452px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 8px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+      z-index: 35;
+    }
+    .dbtn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 12px;
+    }
+    .dbtn.active { color: var(--green); }
+    .fab {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: none;
+      background: var(--green);
+      color: #fff;
+      font-size: 28px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: -20px;
+      box-shadow: 0 6px 16px rgba(5,150,105,0.35);
+    }
+    .fab-pill {
+      position: fixed;
+      bottom: 20px;
+      right: max(18px, calc(50vw - 222px));
+      height: 48px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: none;
+      background: var(--green);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(5,150,105,0.35);
+      display: none;
+      z-index: 35;
+    }
+    .fab-pill.show { display: block; }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+      z-index: 60;
+    }
+    .modal.open { display: flex; }
+    .sheet {
+      width: 100%;
+      max-width: 460px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--card);
+      border-radius: 20px;
+      padding: 18px;
+      border: 1px solid var(--border);
+    }
+    .fg { margin-bottom: 12px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .att-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-top: 8px;
+    }
+    .att-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--soft);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .att-box.on {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .btn-block {
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      border: none;
+      background: var(--green);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    .btn-block.sec {
+      background: var(--soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-block.del {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+    .seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--soft);
+      padding: 4px;
+      border-radius: 11px;
+      margin-bottom: 12px;
+    }
+    .seg button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      padding: 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .seg button.active {
+      background: var(--card);
+      color: var(--text);
+    }
+    .note-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--green);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      display: none;
+      z-index: 90;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div class="header-top">
+        <div class="brand">
+          <div class="logo">M</div>
+          <div class="title">Mess Mate</div>
+        </div>
+        <div class="top-btns">
+          <button type="button" class="ibtn" id="pinBtn" onclick="appPinTab()" title="Pin default tab">📌</button>
+          <button type="button" class="ibtn" id="darkBtn" onclick="appToggleDark()" title="Toggle theme">🌙</button>
+        </div>
+      </div>
+      <nav class="nav">
+        <button type="button" class="nbtn active" id="nav-mess" onclick="appTab('mess')">👥 Mess</button>
+        <button type="button" class="nbtn" id="nav-personal" onclick="appTab('personal')">💳 Personal</button>
+        <button type="button" class="nbtn" id="nav-notes" onclick="appTab('notes')">📝 Notes</button>
+        <button type="button" class="nbtn" id="nav-manage" onclick="appTab('manage')">⚙️ Manage</button>
+      </nav>
+    </header>
+
+    <!-- PAGE 1: MESS -->
+    <div id="page-mess" class="page active">
+      <div id="sub-dash">
+        <div class="card">
+          <div class="flex-b">
+            <span class="lbl">Total Pool Collected</span>
+            <button type="button" class="pbtn" onclick="appOpenDeposits()">Deposits (<span id="depCount">0</span>)</button>
+          </div>
+          <div class="val-lg" id="poolTotal">Rs. 0</div>
+        </div>
+
+        <div class="card">
+          <div class="lbl">Total Expense to Date</div>
+          <div class="val-lg" id="expTotal">Rs. 0</div>
+          <div class="sub-row">
+            <span>Meals: <b id="mealSum">Rs. 0</b></span>
+            <span>Groceries: <b id="grocSum">Rs. 0</b></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="lbl">Net Remaining Pool</div>
+          <div class="val-lg green" id="netPool">Rs. 0</div>
+        </div>
+
+        <div class="sec-title">
+          <span>Member Wallets (<span id="memCount">8</span>)</span>
+          <button type="button" class="pbtn g" onclick="appCopyStatus()">📤 Copy Status</button>
+        </div>
+
+        <div id="walletsBox"></div>
+      </div>
+
+      <div id="sub-ledger" style="display:none;">
+        <div class="flex-b" style="margin-bottom:10px;">
+          <div>
+            <div style="font-size:18px;font-weight:800;">Expense Ledger</div>
+            <div style="font-size:12px;color:var(--muted);" id="ledgerMeta">0 Records</div>
+          </div>
+          <button type="button" class="pbtn g" onclick="appCopyStatus()">📤 Copy Status</button>
+        </div>
+        <div class="chips">
+          <button type="button" class="chip active" onclick="appLedgerFilter('all', this)">All</button>
+          <button type="button" class="chip" onclick="appLedgerFilter('meal', this)">Meals</button>
+          <button type="button" class="chip" onclick="appLedgerFilter('grocery', this)">Groceries</button>
+        </div>
+        <div id="ledgerBox"></div>
+      </div>
+    </div>
+
+    <!-- PAGE 2: PERSONAL -->
+    <div id="page-personal" class="page">
+      <div class="chips">
+        <button type="button" class="chip active" onclick="appPersonalAcct('all', this)">All Accounts</button>
+        <button type="button" class="chip" onclick="appPersonalAcct('Cash', this)">Cash</button>
+        <button type="button" class="chip" onclick="appPersonalAcct('Bank', this)">Bank</button>
+        <button type="button" class="chip" onclick="appPersonalAcct('EasyPaisa', this)">EasyPaisa</button>
+      </div>
+
+      <div class="card">
+        <div class="lbl">Total Remaining Credits</div>
+        <div class="val-lg green" id="pNet">Rs. 0</div>
+      </div>
+
+      <div class="grid2">
+        <div class="card" style="margin:0;">
+          <div class="lbl">Total Credits / In</div>
+          <div style="font-size:18px;font-weight:800;" class="green" id="pIn">Rs. 0</div>
+        </div>
+        <div class="card" style="margin:0;">
+          <div class="lbl">Total Expenses</div>
+          <div style="font-size:18px;font-weight:800;" class="red" id="pOut">Rs. 0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="flex-b" style="margin-bottom:6px;">
+          <span class="lbl" style="margin:0;">Account Balances</span>
+          <span style="font-size:11px;color:var(--green);font-weight:700;cursor:pointer;" onclick="appTab('manage')">Edit in Manage →</span>
+        </div>
+        <div id="pAcctsBox"></div>
+      </div>
+
+      <div class="sec-title">
+        <span>Transactions</span>
+        <span style="font-size:12px;color:var(--muted);" id="pTxMeta">0 records</span>
+      </div>
+
+      <div class="chips">
+        <button type="button" class="chip active" onclick="appPersonalType('all', this)">All</button>
+        <button type="button" class="chip" onclick="appPersonalType('credit', this)">Credit</button>
+        <button type="button" class="chip" onclick="appPersonalType('expense', this)">Expense</button>
+      </div>
+
+      <div id="pTxBox"></div>
+    </div>
+
+    <!-- PAGE 3: NOTES -->
+    <div id="page-notes" class="page">
+      <div class="fg">
+        <input type="text" id="noteSearch" placeholder="Search notes..." oninput="appRenderNotes()" />
+      </div>
+      <div class="chips">
+        <button type="button" class="chip active" onclick="appNoteCat('All', this)">All</button>
+        <button type="button" class="chip" onclick="appNoteCat('Mess', this)">Mess</button>
+        <button type="button" class="chip" onclick="appNoteCat('Personal', this)">Personal</button>
+        <button type="button" class="chip" onclick="appNoteCat('To-Do', this)">To-Do</button>
+        <button type="button" class="chip" onclick="appNoteCat('Ideas', this)">Ideas</button>
+      </div>
+      <div id="notesBox"></div>
+    </div>
+
+    <!-- PAGE 4: MANAGE -->
+    <div id="page-manage" class="page">
+      <div class="card">
+        <div class="flex-b" style="margin-bottom:10px;">
+          <span style="font-size:15px;font-weight:800;">Mess Members & Balances</span>
+          <button type="button" class="pbtn g" onclick="appOpenAddMember()">+ Member</button>
+        </div>
+        <button type="button" class="btn-block sec" style="margin-bottom:10px;" onclick="appOpenBulk()">+ Bulk Top-Up (All Members)</button>
+        <div id="mMembersBox"></div>
+      </div>
+
+      <div class="card">
+        <div class="flex-b" style="margin-bottom:8px;">
+          <span style="font-size:15px;font-weight:800;">Deposit History</span>
+          <span style="font-size:12px;color:var(--muted);" id="mDepMeta">0 records</span>
+        </div>
+        <div id="mDepsBox"></div>
+      </div>
+
+      <div class="card">
+        <div style="font-size:15px;font-weight:800;margin-bottom:8px;">Personal Account Adjustments</div>
+        <div id="mAcctsBox"></div>
+      </div>
+
+      <div class="card">
+        <div style="font-size:15px;font-weight:800;margin-bottom:8px;">Custom Categories</div>
+        <div style="display:flex;gap:6px;margin-bottom:8px;">
+          <select id="catScope" style="width:110px;">
+            <option value="mess">Mess</option>
+            <option value="personal">Personal</option>
+          </select>
+          <input type="text" id="catName" placeholder="Category name..." />
+          <button type="button" class="pbtn g" onclick="appAddCategory()">Add</button>
+        </div>
+        <div id="mCatsBox" style="font-size:12px;color:var(--muted);line-height:1.6;"></div>
+      </div>
+
+      <div class="card">
+        <div class="flex-b" style="margin-bottom:8px;">
+          <span style="font-size:15px;font-weight:800;">Data & Backup</span>
+          <span class="tag tag-g">● Local Mode</span>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">
+          Data is stored locally in your browser. Export JSON to keep a safe backup.
+        </p>
+        <div class="grid2" style="margin-bottom:8px;">
+          <button type="button" class="btn-block sec" style="margin:0;" onclick="appExport()">Export JSON</button>
+          <button type="button" class="btn-block sec" style="margin:0;" onclick="document.getElementById('impFile').click()">Import JSON</button>
+          <input type="file" id="impFile" accept=".json" style="display:none;" onchange="appImport(event)" />
+        </div>
+        <button type="button" class="btn-block del" onclick="appReset()">Reset All Data to Rs. 0</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MESS BOTTOM DOCK -->
+  <div class="dock" id="messDock">
+    <button type="button" class="dbtn active" id="dDash" onclick="appMessSub('dash')">📊 Dash</button>
+    <button type="button" class="fab" onclick="appOpenMessModal()">+</button>
+    <button type="button" class="dbtn" id="dLedger" onclick="appMessSub('ledger')">🧾 Ledger</button>
+  </div>
+
+  <!-- PERSONAL & NOTES FAB -->
+  <button type="button" class="fab-pill" id="pillFab" onclick="appPillFab()">+ Add Entry</button>
+
+  <!-- MODAL: MESS EXPENSE -->
+  <div class="modal" id="modMess">
+    <div class="sheet">
+      <div class="flex-b" style="margin-bottom:12px;">
+        <span style="font-size:17px;font-weight:800;">Log Daily Mess Expense</span>
+        <button type="button" class="ibtn" onclick="appClose('modMess')">✕</button>
+      </div>
+      <div class="grid2">
+        <div>
+          <div class="lbl">Date</div>
+          <input type="date" id="mDate" />
+        </div>
+        <div>
+          <div class="lbl">Meal Type</div>
+          <select id="mMealType">
+            <option>Dinner</option>
+            <option>Lunch</option>
+            <option>Breakfast</option>
+            <option>Multi-Meal</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="fg">
+        <div class="flex-b">
+          <span class="lbl" style="margin:0;">Attendance (Meal Split)</span>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button type="button" class="pbtn" onclick="appAttAll(true)">All</button>
+            <button type="button" class="pbtn" onclick="appAttAll(false)">None</button>
+            <span class="tag tag-g" id="attBadge">8/8 Present</span>
+          </div>
+        </div>
+        <div class="att-grid" id="attGrid"></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:6px;">
+          • Absent members pay Rs. 0 for Meals, but split Groceries equally.
+        </div>
+      </div>
+
+      <div class="seg">
+        <button type="button" class="active" id="tMeal" onclick="appMessType('meal')">🍛 Meal (Present)</button>
+        <button type="button" id="tGroc" onclick="appMessType('grocery')">🛒 Grocery (All)</button>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <div class="lbl">Item Category</div>
+          <select id="mCat"></select>
+        </div>
+        <div>
+          <div class="lbl">Amount (Rs.)</div>
+          <input type="number" id="mAmt" placeholder="0" oninput="appMessPreview()" />
+        </div>
+      </div>
+
+      <div class="fg">
+        <div class="lbl">Note (Optional)</div>
+        <input type="text" id="mNote" placeholder="e.g. Chicken, Roti, Aata..." />
+      </div>
+
+      <div style="background:var(--soft);padding:10px;border-radius:10px;font-size:12px;margin-bottom:10px;" id="mPreview"></div>
+      <button type="button" class="btn-block" onclick="appSaveMess()">✓ Save Record</button>
+    </div>
+  </div>
+
+  <!-- MODAL: TOPUP / ADJUST -->
+  <div class="modal" id="modTopUp">
+    <div class="sheet">
+      <div class="flex-b" style="margin-bottom:12px;">
+        <span style="font-size:17px;font-weight:800;" id="tuTitle">Top Up</span>
+        <button type="button" class="ibtn" onclick="appClose('modTopUp')">✕</button>
+      </div>
+      <input type="hidden" id="tuId" />
+      <input type="hidden" id="tuMode" />
+      <div class="fg">
+        <div class="lbl" id="tuLbl">Amount (Rs.)</div>
+        <input type="number" id="tuAmt" placeholder="1000" />
+      </div>
+      <div class="fg">
+        <div class="lbl">Date</div>
+        <input type="date" id="tuDate" />
+      </div>
+      <div class="fg">
+        <div class="lbl">Note</div>
+        <input type="text" id="tuNote" placeholder="Optional note..." />
+      </div>
+      <button type="button" class="btn-block" onclick="appSaveTopUp()">Save</button>
+    </div>
+  </div>
+
+  <!-- MODAL: BULK TOPUP -->
+  <div class="modal" id="modBulk">
+    <div class="sheet">
+      <div class="flex-b" style="margin-bottom:12px;">
+        <span style="font-size:17px;font-weight:800;">Bulk Top-Up (All Members)</span>
+        <button type="button" class="ibtn" onclick="appClose('modBulk')">✕</button>
+      </div>
+      <div class="fg">
+        <div class="lbl">Amount Per Member (Rs.)</div>
+        <input type="number" id="bAmt" placeholder="1000" />
+      </div>
+      <div class="fg">
+        <div class="lbl">Date</div>
+        <input type="date" id="bDate" />
+      </div>
+      <button type="button" class="btn-block" onclick="appSaveBulk()">Add to All Members</button>
+    </div>
+  </div>
+
+  <!-- MODAL: MEMBER EDIT -->
+  <div class="modal" id="modMem">
+    <div class="sheet">
+      <div class="flex-b" style="margin-bottom:12px;">
+        <span style="font-size:17px;font-weight:800;" id="memTitle">Member</span>
+        <button type="button" class="ibtn" onclick="appClose('modMem')">✕</button>
+      </div>
+      <input type="hidden" id="memEditId" />
+      <div class="fg">
+        <div class="lbl">Name</div>
+        <input type="text" id="memEditName" placeholder="Enter name..." />
+      </div>
+      <button type="button" class="btn-block" onclick="appSaveMember()">Save</button>
+    </div>
+  </div>
+
+  <!-- MODAL: DEPOSITS -->
+  <div class="modal" id="modDeps">
+    <div class="sheet">
+      <div class="flex-b" style="margin-bottom:12px;">
+        <span style="font-size:17px;font-weight:800;">Pool Deposits</span>
+        <button type="button" class="ibtn" onclick="appClose('modDeps')">✕</button>
+      </div>
+      <div id="depsModalBox"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: PERSONAL ENTRY -->
+  <div class="modal" id="modPersonal">
+    <div class="sheet">
+      <div class="flex-b" style="margin-bottom:12px;">
+        <span style="font-size:17px;font-weight:800;">Add Personal Entry</span>
+        <button type="button" class="ibtn" onclick="appClose('modPersonal')">✕</button>
+      </div>
+      <div class="seg">
+        <button type="button" class="active" id="ptExp" onclick="appSetPType('expense')">− Expense</button>
+        <button type="button" id="ptCred" onclick="appSetPType('credit')">+ Credit / In</button>
+      </div>
+      <div class="grid2">
+        <div>
+          <div class="lbl">Account</div>
+          <select id="pAcct">
+            <option value="Cash">Cash</option>
+            <option value="Bank">Bank</option>
+            <option value="EasyPaisa">EasyPaisa</option>
+          </select>
+        </div>
+        <div>
+          <div class="lbl">Amount (Rs.)</div>
+          <input type="number" id="pAmt" placeholder="0" />
+        </div>
+      </div>
+      <div class="grid2">
+        <div>
+          <div class="lbl">Category</div>
+          <select id="pCat"></select>
+        </div>
+        <div>
+          <div class="lbl">Date</div>
+          <input type="date" id="pDate" />
+        </div>
+      </div>
+      <div class="fg">
+        <div class="lbl">Note</div>
+        <input type="text" id="pNote" placeholder="e.g. Tea, Salary, Fuel..." />
+      </div>
+      <button type="button" class="btn-block" onclick="appSavePersonal()">✓ Save Entry</button>
+    </div>
+  </div>
+
+  <!-- MODAL: NOTE -->
+  <div class="modal" id="modNote">
+    <div class="sheet">
+      <div class="flex-b" style="margin-bottom:12px;">
+        <span style="font-size:17px;font-weight:800;" id="nModalTitle">New Note</span>
+        <button type="button" class="ibtn" onclick="appClose('modNote')">✕</button>
+      </div>
+      <input type="hidden" id="nEditId" />
+      <div class="fg">
+        <div class="lbl">Title</div>
+        <input type="text" id="nTitle" placeholder="Note heading..." />
+      </div>
+      <div class="fg">
+        <div class="lbl">Category</div>
+        <select id="nCat">
+          <option value="Mess">Mess</option>
+          <option value="Personal">Personal</option>
+          <option value="To-Do">To-Do</option>
+          <option value="Ideas">Ideas</option>
+        </select>
+      </div>
+      <div class="fg">
+        <div class="lbl">Note Text</div>
+        <textarea id="nBody" rows="5" placeholder="Write your note..."></textarea>
+      </div>
+      <button type="button" class="btn-block" onclick="appSaveNote()">✓ Save Note</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    var KEY = 'messmate_scratch_v1';
+    var NAMES = ['Waqas', 'Khaleeq', 'Usman', 'Abdul Wasay', 'Anees', 'Abdullah', 'Fahad', 'Asad'];
+
+    function freshData() {
+      var list = [];
+      for (var i = 0; i < NAMES.length; i++) {
+        list.push({ id: 'm' + (i + 1), name: NAMES[i], dep: 0, adj: 0 });
+      }
+      return {
+        dark: false,
+        pin: 'mess',
+        members: list,
+        deposits: [],
+        expenses: [],
+        messCats: ['Milk', 'Roti', 'Chicken / Meat', 'Vegetables', 'Aata', 'Sugar / Tea', 'Oil / Ghee', 'Gas / Utility', 'Custom'],
+        accts: { Cash: 0, Bank: 0, EasyPaisa: 0 },
+        txs: [],
+        pCats: ['Food', 'Salary', 'Transport', 'Bills', 'Shopping', 'Health', 'Other'],
+        notes: []
+      };
+    }
+
+    var DB = freshData();
+    try {
+      var saved = localStorage.getItem(KEY);
+      if (saved) {
+        var obj = JSON.parse(saved);
+        if (obj && Array.isArray(obj.members)) DB = obj;
+      }
+    } catch (e) {}
+
+    var curTab = DB.pin || 'mess';
+    var lFilter = 'all';
+    var pAcctFilter = 'all';
+    var pTypeFilter = 'all';
+    var nCatFilter = 'All';
+    var mType = 'meal';
+    var pType = 'expense';
+    var att = {};
+
+    function save() {
+      try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) {}
+      renderAll();
+    }
+
+    function today() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function rs(v) {
+      var n = Number(v) || 0;
+      var whole = Math.abs(n - Math.round(n)) < 0.005;
+      return 'Rs. ' + n.toLocaleString('en-US', { minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: 2 });
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function toast(msg) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(function () { t.style.display = 'none'; }, 2000);
+    }
+
+    function appOpen(id) { document.getElementById(id).classList.add('open'); }
+    function appClose(id) { document.getElementById(id).classList.remove('open'); }
+
+    function appToggleDark() {
+      DB.dark = !DB.dark;
+      document.body.classList.toggle('dark', DB.dark);
+      document.getElementById('darkBtn').textContent = DB.dark ? '☀️' : '🌙';
+      save();
+    }
+
+    function appPinTab() {
+      DB.pin = curTab;
+      save();
+      toast('Pinned ' + curTab.toUpperCase() + ' tab');
+    }
+
+    function appTab(tab) {
+      curTab = tab;
+      var tabs = ['mess', 'personal', 'notes', 'manage'];
+      for (var i = 0; i < tabs.length; i++) {
+        var t = tabs[i];
+        document.getElementById('nav-' + t).classList.toggle('active', t === tab);
+        document.getElementById('page-' + t).classList.toggle('active', t === tab);
+      }
+      document.getElementById('pinBtn').classList.toggle('active-pin', DB.pin === curTab);
+
+      var dock = document.getElementById('messDock');
+      var pill = document.getElementById('pillFab');
+      if (tab === 'mess') {
+        dock.style.display = 'flex';
+        pill.classList.remove('show');
+      } else if (tab === 'personal') {
+        dock.style.display = 'none';
+        pill.textContent = '+ Add Entry';
+        pill.classList.add('show');
+      } else if (tab === 'notes') {
+        dock.style.display = 'none';
+        pill.textContent = '+ New Note';
+        pill.classList.add('show');
+      } else {
+        dock.style.display = 'none';
+        pill.classList.remove('show');
+      }
+      renderAll();
+    }
+
+    function appMessSub(sub) {
+      document.getElementById('sub-dash').style.display = sub === 'dash' ? 'block' : 'none';
+      document.getElementById('sub-ledger').style.display = sub === 'ledger' ? 'block' : 'none';
+      document.getElementById('dDash').classList.toggle('active', sub === 'dash');
+      document.getElementById('dLedger').classList.toggle('active', sub === 'ledger');
+    }
+
+    function appPillFab() {
+      if (curTab === 'personal') {
+        appSetPType('expense');
+        document.getElementById('pAmt').value = '';
+        document.getElementById('pDate').value = today();
+        document.getElementById('pNote').value = '';
+        var opts = '';
+        for (var i = 0; i < DB.pCats.length; i++) opts += '<option>' + esc(DB.pCats[i]) + '</option>';
+        document.getElementById('pCat').innerHTML = opts;
+        appOpen('modPersonal');
+      } else if (curTab === 'notes') {
+        appOpenNote('');
+      }
+    }
+
+    function calcMess() {
+      var stats = {};
+      for (var i = 0; i < DB.members.length; i++) {
+        var m = DB.members[i];
+        stats[m.id] = { id: m.id, name: m.name, dep: m.dep, adj: m.adj, meals: 0, mCost: 0, gCost: 0, rem: m.dep + m.adj };
+      }
+      var mealSum = 0, grocSum = 0;
+      for (var j = 0; j < DB.expenses.length; j++) {
+        var e = DB.expenses[j];
+        var amt = Number(e.amount) || 0;
+        if (e.type === 'meal') {
+          mealSum += amt;
+          var pres = e.present || [];
+          if (pres.length > 0) {
+            var share = amt / pres.length;
+            for (var k = 0; k < pres.length; k++) {
+              if (stats[pres[k]]) {
+                stats[pres[k]].meals += 1;
+                stats[pres[k]].mCost += share;
+                stats[pres[k]].rem -= share;
+              }
+            }
+          }
+        } else {
+          grocSum += amt;
+          if (DB.members.length > 0) {
+            var gShare = amt / DB.members.length;
+            for (var x = 0; x < DB.members.length; x++) {
+              var mid = DB.members[x].id;
+              stats[mid].gCost += gShare;
+              stats[mid].rem -= gShare;
+            }
+          }
+        }
+      }
+      var pool = 0;
+      for (var y = 0; y < DB.members.length; y++) pool += (DB.members[y].dep + DB.members[y].adj);
+      var exp = mealSum + grocSum;
+      return { stats: stats, pool: pool, mealSum: mealSum, grocSum: grocSum, exp: exp, net: pool - exp };
+    }
+
+    function renderMess() {
+      var c = calcMess();
+      document.getElementById('depCount').textContent = DB.deposits.length;
+      document.getElementById('poolTotal').textContent = rs(c.pool);
+      document.getElementById('expTotal').textContent = rs(c.exp);
+      document.getElementById('mealSum').textContent = rs(c.mealSum);
+      document.getElementById('grocSum').textContent = rs(c.grocSum);
+      var netEl = document.getElementById('netPool');
+      netEl.textContent = rs(c.net);
+      netEl.className = 'val-lg ' + (c.net < 0 ? 'red' : 'green');
+      document.getElementById('memCount').textContent = DB.members.length;
+
+      var html = '';
+      for (var i = 0; i < DB.members.length; i++) {
+        var m = DB.members[i];
+        var s = c.stats[m.id];
+        html += '<div class="m-card">' +
+          '<div class="flex-b"><span style="font-size:16px;font-weight:800;">' + esc(m.name) + '</span>' +
+          '<span style="font-size:12px;color:var(--muted);">Meals: <b>' + s.meals + '</b></span></div>' +
+          '<div class="m-grid">' +
+            '<div>Deposited<b>' + rs(s.dep + s.adj) + '</b></div>' +
+            '<div>Meals<b>-' + rs(s.mCost) + '</b></div>' +
+            '<div>Groceries<b>-' + rs(s.gCost) + '</b></div>' +
+          '</div>' +
+          '<div class="flex-b">' +
+            '<div><div class="lbl" style="margin:0;">Remaining</div><div style="font-size:18px;font-weight:800;" class="' + (s.rem < 0 ? 'red' : 'green') + '">' + rs(s.rem) + '</div></div>' +
+            '<button type="button" class="pbtn g" onclick="appOpenTopUp('' + m.id + '', 'topup')">+ Top Up</button>' +
+          '</div>' +
+        '</div>';
+      }
+      document.getElementById('walletsBox').innerHTML = html;
+      renderLedger();
+    }
+
+    function appLedgerFilter(f, btn) {
+      lFilter = f;
+      var btns = btn.parentElement.querySelectorAll('.chip');
+      for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
+      btn.classList.add('active');
+      renderLedger();
+    }
+
+    function renderLedger() {
+      var list = [];
+      for (var i = 0; i < DB.expenses.length; i++) {
+        if (lFilter === 'all' || DB.expenses[i].type === lFilter) list.push(DB.expenses[i]);
+      }
+      document.getElementById('ledgerMeta').textContent = list.length + ' Records';
+      if (list.length === 0) {
+        document.getElementById('ledgerBox').innerHTML = '<div class="card" style="text-align:center;color:var(--muted);font-size:13px;">No expense records yet. Tap + below to add one.</div>';
+        return;
+      }
+      var html = '';
+      for (var j = list.length - 1; j >= 0; j--) {
+        var e = list[j];
+        var pCnt = (e.present || []).length;
+        var aCnt = Math.max(0, DB.members.length - pCnt);
+        var pPay = e.type === 'meal' ? (pCnt ? e.amount / pCnt : 0) : (DB.members.length ? e.amount / DB.members.length : 0);
+        var aPay = e.type === 'meal' ? 0 : pPay;
+        html += '<div class="card">' +
+          '<div class="flex-b" style="margin-bottom:6px;">' +
+            '<div><span class="tag ' + (e.type === 'meal' ? 'tag-a' : 'tag-g') + '">' + esc(e.date) + '</span> <b style="margin-left:5px;">' + esc(e.mealType) + '</b></div>' +
+            '<button type="button" class="ibtn" style="width:28px;height:28px;" onclick="appDelExpense('' + e.id + '')">🗑️</button>' +
+          '</div>' +
+          '<div style="font-size:20px;font-weight:800;margin-bottom:4px;">' + rs(e.amount) + '</div>' +
+          '<div style="font-size:12px;color:var(--muted);margin-bottom:8px;">' + e.type.toUpperCase() + ' • <b>' + esc(e.cat) + '</b>' + (e.note ? ' (' + esc(e.note) + ')' : '') + '</div>' +
+          '<div style="background:var(--soft);padding:8px 10px;border-radius:9px;font-size:11px;display:flex;justify-content:space-between;">' +
+            '<span>Present (' + pCnt + '): <b>' + rs(pPay) + '</b></span>' +
+            '<span>Absent (' + aCnt + '): <b>' + rs(aPay) + '</b></span>' +
+          '</div>' +
+        '</div>';
+      }
+      document.getElementById('ledgerBox').innerHTML = html;
+    }
+
+    function appDelExpense(id) {
+      if (!confirm('Delete this expense?')) return;
+      DB.expenses = DB.expenses.filter(function (x) { return x.id !== id; });
+      save();
+      toast('Expense deleted');
+    }
+
+    function appOpenMessModal() {
+      document.getElementById('mDate').value = today();
+      document.getElementById('mAmt').value = '';
+      document.getElementById('mNote').value = '';
+      appMessType('meal');
+      var opts = '';
+      for (var i = 0; i < DB.messCats.length; i++) opts += '<option>' + esc(DB.messCats[i]) + '</option>';
+      document.getElementById('mCat').innerHTML = opts;
+      att = {};
+      for (var j = 0; j < DB.members.length; j++) att[DB.members[j].id] = true;
+      renderAtt();
+      appMessPreview();
+      appOpen('modMess');
+    }
+
+    function renderAtt() {
+      var html = '', cnt = 0;
+      for (var i = 0; i < DB.members.length; i++) {
+        var m = DB.members[i];
+        var on = !!att[m.id];
+        if (on) cnt++;
+        html += '<div class="att-box ' + (on ? 'on' : '') + '" onclick="appToggleAtt('' + m.id + '')"><span>' + esc(m.name) + '</span><span>' + (on ? '●' : '○') + '</span></div>';
+      }
+      document.getElementById('attGrid').innerHTML = html;
+      document.getElementById('attBadge').textContent = cnt + '/' + DB.members.length + ' Present';
+    }
+
+    function appToggleAtt(id) {
+      att[id] = !att[id];
+      renderAtt();
+      appMessPreview();
+    }
+
+    function appAttAll(val) {
+      for (var i = 0; i < DB.members.length; i++) att[DB.members[i].id] = val;
+      renderAtt();
+      appMessPreview();
+    }
+
+    function appMessType(t) {
+      mType = t;
+      document.getElementById('tMeal').classList.toggle('active', t === 'meal');
+      document.getElementById('tGroc').classList.toggle('active', t === 'grocery');
+      appMessPreview();
+    }
+
+    function appMessPreview() {
+      var amt = parseFloat(document.getElementById('mAmt').value) || 0;
+      var cnt = 0;
+      for (var i = 0; i < DB.members.length; i++) if (att[DB.members[i].id]) cnt++;
+      var box = document.getElementById('mPreview');
+      if (mType === 'meal') {
+        var per = cnt > 0 ? amt / cnt : 0;
+        box.innerHTML = '<b>Meal Split (Present Only):</b> ' + rs(amt) + ' ÷ ' + cnt + ' = <b>' + rs(per) + '/head</b> (Absent pay Rs. 0)';
+      } else {
+        var gPer = DB.members.length > 0 ? amt / DB.members.length : 0;
+        box.innerHTML = '<b>Grocery Split (All ' + DB.members.length + '):</b> ' + rs(amt) + ' ÷ ' + DB.members.length + ' = <b>' + rs(gPer) + '/head</b>';
+      }
+    }
+
+    function appSaveMess() {
+      var amt = parseFloat(document.getElementById('mAmt').value);
+      if (!amt || amt <= 0) { toast('Enter a valid amount'); return; }
+      var pres = [];
+      for (var i = 0; i < DB.members.length; i++) if (att[DB.members[i].id]) pres.push(DB.members[i].id);
+      if (mType === 'meal' && pres.length === 0) { toast('Select at least 1 present member'); return; }
+      DB.expenses.push({
+        id: 'e' + Date.now(),
+        date: document.getElementById('mDate').value || today(),
+        mealType: document.getElementById('mMealType').value,
+        type: mType,
+        cat: document.getElementById('mCat').value,
+        note: document.getElementById('mNote').value.trim(),
+        amount: amt,
+        present: pres
+      });
+      appClose('modMess');
+      save();
+      toast('Mess expense saved');
+    }
+
+    function appOpenTopUp(id, mode) {
+      var m = DB.members.find(function (x) { return x.id === id; });
+      if (!m) return;
+      document.getElementById('tuId').value = id;
+      document.getElementById('tuMode').value = mode;
+      document.getElementById('tuTitle').textContent = (mode === 'topup' ? 'Top Up: ' : 'Adjust: ') + m.name;
+      document.getElementById('tuLbl').textContent = mode === 'topup' ? 'Deposit Amount (Rs.)' : 'Adjustment (+/- Rs.)';
+      document.getElementById('tuAmt').value = '';
+      document.getElementById('tuDate').value = today();
+      document.getElementById('tuNote').value = '';
+      appOpen('modTopUp');
+    }
+
+    function appSaveTopUp() {
+      var id = document.getElementById('tuId').value;
+      var mode = document.getElementById('tuMode').value;
+      var amt = parseFloat(document.getElementById('tuAmt').value);
+      var m = DB.members.find(function (x) { return x.id === id; });
+      if (!m || isNaN(amt) || amt === 0) { toast('Enter valid amount'); return; }
+      if (mode === 'topup') {
+        m.dep += amt;
+        DB.deposits.push({ id: 'd' + Date.now(), memberId: m.id, name: m.name, amount: amt, date: document.getElementById('tuDate').value || today(), note: document.getElementById('tuNote').value.trim() });
+        toast('Added ' + rs(amt) + ' to ' + m.name);
+      } else {
+        m.adj += amt;
+        toast('Adjusted ' + m.name);
+      }
+      appClose('modTopUp');
+      save();
+    }
+
+    function appOpenBulk() {
+      document.getElementById('bAmt').value = '';
+      document.getElementById('bDate').value = today();
+      appOpen('modBulk');
+    }
+
+    function appSaveBulk() {
+      var amt = parseFloat(document.getElementById('bAmt').value);
+      if (!amt || amt <= 0) { toast('Enter valid amount'); return; }
+      var dt = document.getElementById('bDate').value || today();
+      for (var i = 0; i < DB.members.length; i++) {
+        DB.members[i].dep += amt;
+        DB.deposits.push({ id: 'd' + Date.now() + '_' + i, memberId: DB.members[i].id, name: DB.members[i].name, amount: amt, date: dt, note: 'Bulk Top-Up' });
+      }
+      appClose('modBulk');
+      save();
+      toast('Bulk Top-Up added');
+    }
+
+    function appOpenDeposits() {
+      var html = '';
+      if (DB.deposits.length === 0) html = '<p style="text-align:center;color:var(--muted);padding:12px;">No deposits yet.</p>';
+      for (var i = DB.deposits.length - 1; i >= 0; i--) {
+        var d = DB.deposits[i];
+        html += '<div class="row-item"><div><b>' + esc(d.name) + '</b><div style="font-size:11px;color:var(--muted);">' + esc(d.date) + '</div></div><b class="green">+' + rs(d.amount) + '</b></div>';
+      }
+      document.getElementById('depsModalBox').innerHTML = html;
+      appOpen('modDeps');
+    }
+
+    function appCopyStatus() {
+      var c = calcMess();
+      var lines = ['*MESS MATE STATUS*', 'Pool: ' + rs(c.pool) + ' | Expense: ' + rs(c.exp), 'Remaining: *' + rs(c.net) + '*', '----------------'];
+      for (var i = 0; i < DB.members.length; i++) {
+        var s = c.stats[DB.members[i].id];
+        lines.push('• ' + s.name + ': *' + rs(s.rem) + '* (Meals: ' + s.meals + ')');
+      }
+      if (navigator.clipboard) navigator.clipboard.writeText(lines.join('
+')).then(function () { toast('WhatsApp status copied!'); });
+    }
+
+    /* PERSONAL */
+    function appPersonalAcct(a, btn) {
+      pAcctFilter = a;
+      var btns = btn.parentElement.querySelectorAll('.chip');
+      for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
+      btn.classList.add('active');
+      renderPersonal();
+    }
+
+    function appPersonalType(t, btn) {
+      pTypeFilter = t;
+      var btns = btn.parentElement.querySelectorAll('.chip');
+      for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
+      btn.classList.add('active');
+      renderPersonal();
+    }
+
+    function renderPersonal() {
+      var a = DB.accts;
+      var netAll = (a.Cash || 0) + (a.Bank || 0) + (a.EasyPaisa || 0);
+      var totIn = 0, totOut = 0;
+      for (var i = 0; i < DB.txs.length; i++) {
+        var tx = DB.txs[i];
+        if (pAcctFilter !== 'all' && tx.acct !== pAcctFilter) continue;
+        if (tx.type === 'credit') totIn += tx.amount;
+        else totOut += tx.amount;
+      }
+      var showNet = pAcctFilter === 'all' ? netAll : (a[pAcctFilter] || 0);
+      var netEl = document.getElementById('pNet');
+      netEl.textContent = rs(showNet);
+      netEl.className = 'val-lg ' + (showNet < 0 ? 'red' : 'green');
+      document.getElementById('pIn').textContent = rs(totIn);
+      document.getElementById('pOut').textContent = rs(totOut);
+
+      var keys = ['Cash', 'Bank', 'EasyPaisa'];
+      var aHtml = '';
+      for (var k = 0; k < keys.length; k++) {
+        var key = keys[k];
+        aHtml += '<div class="row-item"><b>' + key + '</b><b class="' + (a[key] < 0 ? 'red' : 'green') + '">' + rs(a[key]) + '</b></div>';
+      }
+      document.getElementById('pAcctsBox').innerHTML = aHtml;
+
+      var list = DB.txs.filter(function (t) {
+        if (pAcctFilter !== 'all' && t.acct !== pAcctFilter) return false;
+        if (pTypeFilter !== 'all' && t.type !== pTypeFilter) return false;
+        return true;
+      });
+      document.getElementById('pTxMeta').textContent = list.length + ' records';
+      if (list.length === 0) {
+        document.getElementById('pTxBox').innerHTML = '<div class="card" style="text-align:center;color:var(--muted);font-size:13px;">No transactions yet. Tap + Add Entry below.</div>';
+        return;
+      }
+      var tHtml = '';
+      for (var j = list.length - 1; j >= 0; j--) {
+        var item = list[j];
+        tHtml += '<div class="card"><div class="flex-b">' +
+          '<div><span class="tag ' + (item.type === 'credit' ? 'tag-g' : 'tag-r') + '">' + item.type + '</span> <b style="margin-left:5px;">' + esc(item.cat) + '</b>' +
+          '<div style="font-size:11px;color:var(--muted);margin-top:4px;">' + esc(item.date) + ' • ' + esc(item.acct) + (item.note ? ' • ' + esc(item.note) : '') + '</div></div>' +
+          '<div style="text-align:right;"><b class="' + (item.type === 'credit' ? 'green' : 'red') + '">' + (item.type === 'credit' ? '+' : '-') + rs(item.amount) + '</b>' +
+          '<div><button type="button" class="ibtn" style="width:26px;height:26px;margin-top:4px;" onclick="appDelPTx('' + item.id + '')">🗑️</button></div></div>' +
+        '</div></div>';
+      }
+      document.getElementById('pTxBox').innerHTML = tHtml;
+    }
+
+    function appSetPType(t) {
+      pType = t;
+      document.getElementById('ptExp').classList.toggle('active', t === 'expense');
+      document.getElementById('ptCred').classList.toggle('active', t === 'credit');
+    }
+
+    function appSavePersonal() {
+      var amt = parseFloat(document.getElementById('pAmt').value);
+      var acct = document.getElementById('pAcct').value;
+      if (!amt || amt <= 0) { toast('Enter valid amount'); return; }
+      if (pType === 'credit') DB.accts[acct] += amt;
+      else DB.accts[acct] -= amt;
+      DB.txs.push({
+        id: 'tx' + Date.now(),
+        type: pType,
+        acct: acct,
+        amount: amt,
+        cat: document.getElementById('pCat').value,
+        date: document.getElementById('pDate').value || today(),
+        note: document.getElementById('pNote').value.trim()
+      });
+      appClose('modPersonal');
+      save();
+      toast('Entry saved');
+    }
+
+    function appDelPTx(id) {
+      var tx = DB.txs.find(function (x) { return x.id === id; });
+      if (!tx || !confirm('Delete this transaction?')) return;
+      if (tx.type === 'credit') DB.accts[tx.acct] -= tx.amount;
+      else DB.accts[tx.acct] += tx.amount;
+      DB.txs = DB.txs.filter(function (x) { return x.id !== id; });
+      save();
+      toast('Deleted');
+    }
+
+    /* NOTES */
+    function appNoteCat(cat, btn) {
+      nCatFilter = cat;
+      var btns = btn.parentElement.querySelectorAll('.chip');
+      for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
+      btn.classList.add('active');
+      appRenderNotes();
+    }
+
+    function appRenderNotes() {
+      var q = (document.getElementById('noteSearch').value || '').toLowerCase();
+      var list = DB.notes.filter(function (n) {
+        if (nCatFilter !== 'All' && n.cat !== nCatFilter) return false;
+        if (q && (n.title + ' ' + n.body).toLowerCase().indexOf(q) === -1) return false;
+        return true;
+      });
+      if (list.length === 0) {
+        document.getElementById('notesBox').innerHTML = '<div class="card" style="text-align:center;color:var(--muted);font-size:13px;">No notes yet. Tap + New Note below.</div>';
+        return;
+      }
+      var html = '';
+      for (var i = 0; i < list.length; i++) {
+        var n = list[i];
+        html += '<div class="note-box">' +
+          '<div class="flex-b"><div><span class="tag tag-g">' + esc(n.cat) + '</span> <b style="margin-left:5px;">' + esc(n.title || 'Note') + '</b></div>' +
+          '<div style="display:flex;gap:4px;"><button type="button" class="ibtn" style="width:28px;height:28px;" onclick="appOpenNote('' + n.id + '')">✏️</button>' +
+          '<button type="button" class="ibtn" style="width:28px;height:28px;" onclick="appDelNote('' + n.id + '')">🗑️</button></div></div>' +
+          '<div style="font-size:13px;margin:8px 0;white-space:pre-wrap;">' + esc(n.body) + '</div>' +
+          '<div style="font-size:10px;color:var(--muted);">' + esc(n.date) + '</div>' +
+        '</div>';
+      }
+      document.getElementById('notesBox').innerHTML = html;
+    }
+
+    function appOpenNote(id) {
+      var n = id ? DB.notes.find(function (x) { return x.id === id; }) : null;
+      document.getElementById('nEditId').value = n ? n.id : '';
+      document.getElementById('nModalTitle').textContent = n ? 'Edit Note' : 'New Note';
+      document.getElementById('nTitle').value = n ? n.title : '';
+      document.getElementById('nCat').value = n ? n.cat : 'Mess';
+      document.getElementById('nBody').value = n ? n.body : '';
+      appOpen('modNote');
+    }
+
+    function appSaveNote() {
+      var id = document.getElementById('nEditId').value;
+      var title = document.getElementById('nTitle').value.trim();
+      var body = document.getElementById('nBody').value.trim();
+      if (!title && !body) { toast('Write something first'); return; }
+      if (id) {
+        var n = DB.notes.find(function (x) { return x.id === id; });
+        if (n) { n.title = title; n.cat = document.getElementById('nCat').value; n.body = body; n.date = today(); }
+      } else {
+        DB.notes.unshift({ id: 'n' + Date.now(), title: title, cat: document.getElementById('nCat').value, body: body, date: today() });
+      }
+      appClose('modNote');
+      save();
+      toast('Note saved');
+    }
+
+    function appDelNote(id) {
+      if (!confirm('Delete note?')) return;
+      DB.notes = DB.notes.filter(function (x) { return x.id !== id; });
+      save();
+      toast('Note deleted');
+    }
+
+    /* MANAGE */
+    function renderManage() {
+      var c = calcMess();
+      var mHtml = '';
+      for (var i = 0; i < DB.members.length; i++) {
+        var m = DB.members[i];
+        mHtml += '<div class="row-item"><div><b>' + esc(m.name) + '</b><div style="font-size:11px;color:var(--muted);">Bal: ' + rs(c.stats[m.id].rem) + '</div></div>' +
+          '<div style="display:flex;gap:5px;">' +
+            '<button type="button" class="pbtn" onclick="appOpenTopUp('' + m.id + '', 'adjust')">± Adjust</button>' +
+            '<button type="button" class="ibtn" style="width:30px;height:30px;" onclick="appRenameMember('' + m.id + '')">✏️</button>' +
+            '<button type="button" class="ibtn" style="width:30px;height:30px;" onclick="appDelMember('' + m.id + '')">🗑️</button>' +
+          '</div></div>';
+      }
+      document.getElementById('mMembersBox').innerHTML = mHtml;
+
+      document.getElementById('mDepMeta').textContent = DB.deposits.length + ' records';
+      var dHtml = DB.deposits.length ? '' : '<div style="font-size:12px;color:var(--muted);">No deposits yet.</div>';
+      for (var j = DB.deposits.length - 1; j >= 0; j--) {
+        var d = DB.deposits[j];
+        dHtml += '<div class="row-item"><div><b>' + esc(d.name) + '</b><div style="font-size:11px;color:var(--muted);">' + esc(d.date) + ' • +' + rs(d.amount) + '</div></div>' +
+          '<button type="button" class="ibtn" style="width:28px;height:28px;" onclick="appDelDeposit('' + d.id + '')">🗑️</button></div>';
+      }
+      document.getElementById('mDepsBox').innerHTML = dHtml;
+
+      var keys = ['Cash', 'Bank', 'EasyPaisa'];
+      var aHtml = '';
+      for (var k = 0; k < keys.length; k++) {
+        var key = keys[k];
+        aHtml += '<div class="row-item"><div><b>' + key + '</b><div style="font-size:12px;" class="green">' + rs(DB.accts[key]) + '</div></div>' +
+          '<button type="button" class="pbtn" onclick="appEditAcct('' + key + '')">Edit Balance</button></div>';
+      }
+      document.getElementById('mAcctsBox').innerHTML = aHtml;
+      document.getElementById('mCatsBox').innerHTML = '<div><b>Mess:</b> ' + DB.messCats.join(', ') + '</div><div><b>Personal:</b> ' + DB.pCats.join(', ') + '</div>';
+    }
+
+    function appOpenAddMember() {
+      document.getElementById('memEditId').value = '';
+      document.getElementById('memTitle').textContent = 'Add Member';
+      document.getElementById('memEditName').value = '';
+      appOpen('modMem');
+    }
+
+    function appRenameMember(id) {
+      var m = DB.members.find(function (x) { return x.id === id; });
+      if (!m) return;
+      document.getElementById('memEditId').value = id;
+      document.getElementById('memTitle').textContent = 'Rename Member';
+      document.getElementById('memEditName').value = m.name;
+      appOpen('modMem');
+    }
+
+    function appSaveMember() {
+      var id = document.getElementById('memEditId').value;
+      var name = document.getElementById('memEditName').value.trim();
+      if (!name) { toast('Enter a name'); return; }
+      if (id) {
+        var m = DB.members.find(function (x) { return x.id === id; });
+        if (m) m.name = name;
+      } else {
+        DB.members.push({ id: 'm' + Date.now(), name: name, dep: 0, adj: 0 });
+      }
+      appClose('modMem');
+      save();
+      toast('Saved');
+    }
+
+    function appDelMember(id) {
+      if (!confirm('Remove member?')) return;
+      DB.members = DB.members.filter(function (x) { return x.id !== id; });
+      save();
+      toast('Removed');
+    }
+
+    function appDelDeposit(id) {
+      var d = DB.deposits.find(function (x) { return x.id === id; });
+      if (!d || !confirm('Delete deposit?')) return;
+      var m = DB.members.find(function (x) { return x.id === d.memberId; });
+      if (m) m.dep -= d.amount;
+      DB.deposits = DB.deposits.filter(function (x) { return x.id !== id; });
+      save();
+      toast('Deposit deleted');
+    }
+
+    function appEditAcct(k) {
+      var val = prompt('Set new balance for ' + k + ' (Rs.):', DB.accts[k]);
+      if (val !== null && !isNaN(parseFloat(val))) {
+        DB.accts[k] = parseFloat(val);
+        save();
+        toast(k + ' updated');
+      }
+    }
+
+    function appAddCategory() {
+      var s = document.getElementById('catScope').value;
+      var n = document.getElementById('catName').value.trim();
+      if (!n) return;
+      if (s === 'mess') DB.messCats.push(n);
+      else DB.pCats.push(n);
+      document.getElementById('catName').value = '';
+      save();
+      toast('Category added');
+    }
+
+    function appExport() {
+      var blob = new Blob([JSON.stringify(DB, null, 2)], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'MessMate-' + today() + '.json';
+      a.click();
+    }
+
+    function appImport(ev) {
+      var f = ev.target.files[0];
+      if (!f) return;
+      var r = new FileReader();
+      r.onload = function (e) {
+        try {
+          var obj = JSON.parse(e.target.result);
+          if (obj && Array.isArray(obj.members)) {
+            DB = obj;
+            save();
+            toast('Backup restored');
+          }
+        } catch (err) { toast('Invalid JSON'); }
+      };
+      r.readAsText(f);
+    }
+
+    function appReset() {
+      if (!confirm('Reset everything to Rs. 0?')) return;
+      var dk = DB.dark;
+      DB = freshData();
+      DB.dark = dk;
+      save();
+      toast('Reset complete');
+    }
+
+    function renderAll() {
+      renderMess();
+      renderPersonal();
+      appRenderNotes();
+      renderManage();
+    }
+
+    if (DB.dark) {
+      document.body.classList.add('dark');
+      document.getElementById('darkBtn').textContent = '☀️';
+    }
+    appTab(curTab);
+  </script>
+</body>
+</html>
